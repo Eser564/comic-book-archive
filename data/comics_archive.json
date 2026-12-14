@@ -1,0 +1,107 @@
+{
+    "series": [
+        {
+            "id": 1,
+            "title": "Berserk",
+            "publisher": "Planet Manga",
+            "genre": "Dark fantasy"
+        },
+        {
+            "id": 2,
+            "title": "One Piece",
+            "publisher": "Star Comics",
+            "genre": "Shonen"
+        },
+        {
+            "id": 3,
+            "title": "Dylan Dog",
+            "publisher": "Sergio Bonelli Editore",
+            "genre": "Horror"
+        },
+        {
+            "id": 4,
+            "title": "Watchmen",
+            "publisher": "Panini Comics",
+            "genre": "Supereroi"
+        },
+        {
+            "id": 5,
+            "title": "Saga",
+            "publisher": "Bao Publishing",
+            "genre": "Fantascienza"
+        }
+    ],
+    "comics": [
+        {
+            "id": 1,
+            "series_id": 1,
+            "volume_number": 1,
+            "author": "Kentaro Miura",
+            "status": "read",
+            "rating": 10
+        },
+        {
+            "id": 2,
+            "series_id": 1,
+            "volume_number": 2,
+            "author": "Kentaro Miura",
+            "status": "reading",
+            "rating": null
+        },
+        {
+            "id": 3,
+            "series_id": 2,
+            "volume_number": 1,
+            "author": "Eiichiro Oda",
+            "status": "read",
+            "rating": 8
+        },
+        {
+            "id": 4,
+            "series_id": 2,
+            "volume_number": 2,
+            "author": "Eiichiro Oda",
+            "status": "unread",
+            "rating": null
+        },
+        {
+            "id": 5,
+            "series_id": 3,
+            "volume_number": 1,
+            "author": "Tiziano Sclavi",
+            "status": "read",
+            "rating": 9
+        },
+        {
+            "id": 6,
+            "series_id": 4,
+            "volume_number": 1,
+            "author": "Alan Moore",
+            "status": "read",
+            "rating": 1
+        }
+    ],
+    "wishlist": [
+        {
+            "id": 1,
+            "series_id": 1,
+            "volume_number": 3,
+            "target_price": 4.50,
+            "shop_url": "https://example.com/berserk-3"
+        },
+        {
+            "id": 2,
+            "series_id": 2,
+            "volume_number": 3,
+            "target_price": 5.20,
+            "shop_url": null
+        },
+        {
+            "id": 3,
+            "series_id": 5,
+            "volume_number": 1,
+            "target_price": 15.00,
+            "shop_url": "https://example.com/saga-1"
+        }
+    ]
+}
