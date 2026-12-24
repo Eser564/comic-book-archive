@@ -10,6 +10,8 @@ from schemas import Archive
 Entity = Literal["series", "comics", "wishlist"]
 VolumeEntity = Literal["comics", "wishlist"]
 ArchiveData = dict[Entity, list[dict[str, Any]]]
+class ConflictError(Exception):
+	pass
 
 # Define the path to the data file and default data structure
 DATA_FILE: Path = Path(__file__).parent / "data" / "comics_archive.json"
@@ -84,7 +86,6 @@ def create_item(entity: Entity, item: dict[str, Any]) -> dict[str, Any]:
 
 	if "id" in item:
 		raise ValueError("ID is assigned automatically.")
-
 	data = load_data()
 
 	new_item = item.copy()
@@ -164,7 +165,7 @@ def delete_series(series_id: int) -> dict[str, Any] | None:
 	has_wishlist = any(item["series_id"] == series_id for item in data["wishlist"])
 
 	if has_comics or has_wishlist:
-		raise ValueError("Restrict: Cannot delete a series with linked items.")
+		raise ConflictError("Restrict: Cannot delete a series with linked items.")
 
 	data["series"].remove(series)
 	save_data(data)
@@ -199,4 +200,4 @@ def ensure_volume_available(data: ArchiveData, entity: VolumeEntity, item: dict[
 				continue
 
 			if existing["series_id"] == series_id and existing["volume_number"] == volume_number:
-				raise ValueError(f"Volume {volume_number} of series {series_id} already exists in the collection or wishlist.")
+				raise ConflictError(f"Volume {volume_number} of series {series_id} already exists in the collection or wishlist.")
