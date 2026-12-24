@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Comic Book Archive{% endblock %}
+
+{% block content %}
+
+<h2>My Dashboard</h2>
+
+
+<section id="series">
+
+    <h2>Series</h2>
+
+    <button type="button" id="add-series-btn">
+        Add Series
+    </button>
+
+    <form id="series-form">
+
+        <label for="series-title">Series Name:</label>
+        <input type="text" id="series-title" name="title" required>
+
+        <label for="series-author">Author:</label>
+        <input type="text" id="series-author" name="author">
+
+        <button type="submit" id="save-series-btn">
+            Save Series
+        </button>
+
+    </form>
+
+    <table id="series-table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Series Name</th>
+                <th>Author</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="series-table-body">
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<section id="my-comics">
+
+    <h2>My Comics</h2>
+
+    <button type="button" id="add-comic-btn">
+        Add Comic
+    </button>
+
+    <form id="comic-form">
+
+        <label for="comic-title">Comic Title:</label>
+        <input type="text" id="comic-title" name="title" required>
+
+        <label for="comic-series">Series:</label>
+        <select id="comic-series" name="series_id">
+            <option value="">Select a series</option>
+        </select>
+
+        <label for="comic-volume">Volume Number:</label>
+        <input type="number" id="comic-volume" name="volume" min="1">
+
+        <label for="reading-status">Reading Status:</label>
+        <select id="reading-status" name="status">
+            <option value="to-read">To Read</option>
+            <option value="reading">Reading</option>
+            <option value="completed">Completed</option>
+        </select>
+
+        <label for="comic-rating">Rating:</label>
+        <input type="number" id="comic-rating" name="rating" min="1" max="5">
+
+        <button type="submit" id="save-comic-btn">
+            Save Comic
+        </button>
+
+    </form>
+
+    <table id="comics-table">
+
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Series</th>
+                <th>Volume</th>
+                <th>Status</th>
+                <th>Rating</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="comics-table-body">
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<section id="wishlist">
+
+    <h2>Wishlist</h2>
+
+    <button type="button" id="add-wishlist-btn">
+        Add to Wishlist
+    </button>
+
+    <form id="wishlist-form">
+
+        <label for="wishlist-title">Comic Title:</label>
+        <input type="text" id="wishlist-title" name="title" required>
+
+        <label for="wishlist-series">Series:</label>
+        <input type="text" id="wishlist-series" name="series">
+
+        <button type="submit" id="save-wishlist-btn">
+            Save to Wishlist
+        </button>
+
+    </form>
+
+    <table id="wishlist-table">
+
+        <thead>
+            <tr>
+                <th>Comic Title</th>
+                <th>Series</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="wishlist-table-body">
+        </tbody>
+
+    </table>
+
+</section>
+
+{% endblock %}
