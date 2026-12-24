@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Comic Book Archive{% endblock %}</title>
+
+    
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+
+<body>
+
+    
+    <header id="main-header">
+
+        <h1>Comic Book Archive</h1>
+
+        
+        <nav id="main-navigation">
+            <ul>
+                <li>
+                    <a href="{{ url_for('comics_page') }}">Dashboard</a>
+                </li>
+                <li><a href="#series">Series</a></li>
+                <li><a href="#my-comics">My Comics</a></li>
+                <li><a href="#wishlist">Wishlist</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    
+    <main id="dashboard-container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    
+    <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+
+</body>
+</html>
