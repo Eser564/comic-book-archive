@@ -1,24 +1,45 @@
 import copy
 import json
 from pathlib import Path
-from typing import Any, Literal, cast
-
+from typing import Any, Literal, TypedDict, cast
+from functools import wraps
+import threading
 from pydantic import ValidationError
 
 from schemas import Archive
 
 Entity = Literal["series", "comics", "wishlist"]
 VolumeEntity = Literal["comics", "wishlist"]
-ArchiveData = dict[Entity, list[dict[str, Any]]]
+
+
+class ArchiveData(TypedDict):
+	series: list[dict[str, Any]]
+	comics: list[dict[str, Any]]
+	wishlist: list[dict[str, Any]]
+	next_ids: dict[Entity, int]
+
+
+_lock = threading.RLock()
+
+def locked(func):
+	@wraps(func)
+	def wrapper(*args, **kwargs):
+		with _lock:
+			return func(*args, **kwargs)
+	return wrapper
 class ConflictError(Exception):
 	pass
 
-# Define the path to the data file and default data structure
 DATA_FILE: Path = Path(__file__).parent / "data" / "comics_archive.json"
-DEFAULT_DATA: ArchiveData = {"series": [], "comics": [], "wishlist": []}
+DEFAULT_DATA: ArchiveData = {
+	"series": [],
+	"comics": [],
+	"wishlist": [],
+	"next_ids": {"series": 1, "comics": 1, "wishlist": 1},
+}
 
 
-# function to load data from the JSON file
+@locked
 def load_data() -> ArchiveData:
 	DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
 
@@ -37,14 +58,17 @@ def load_data() -> ArchiveData:
 	return cast(ArchiveData, archive.model_dump(mode="json"))
 
 
-# function to save data to the JSON file
+@locked
 def save_data(data: ArchiveData) -> None:
 	DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
 	archive = Archive.model_validate(data)
 
-	with DATA_FILE.open("w", encoding="utf-8", newline="\n") as file:
+
+	tmp = DATA_FILE.with_suffix(".tmp")
+	with tmp.open("w", encoding="utf-8", newline="\n") as file:
 		json.dump(archive.model_dump(mode="json"), file, indent="\t", ensure_ascii=False)
 		file.write("\n")
+	tmp.replace(DATA_FILE)
 
 
 # function to check whether the entity name is valid
@@ -53,22 +77,12 @@ def check_entity(entity: Entity) -> None:
 		raise ValueError("Error: Invalid Entity!")
 
 
-# function to generate a new unique ID for an item in a list
-def generate_id(items: list[dict[str, Any]]) -> int:
-	if not items:
-		return 1
-
-	return max(item["id"] for item in items) + 1
-
-
-# function to get all items of a specific entity
 def get_all(entity: Entity) -> list[dict[str, Any]]:
 	check_entity(entity)
 	data = load_data()
 	return data[entity]
 
 
-# function to get an item by its ID
 def get_by_id(entity: Entity, item_id: int) -> dict[str, Any] | None:
 	check_entity(entity)
 	items = get_all(entity)
@@ -80,7 +94,7 @@ def get_by_id(entity: Entity, item_id: int) -> dict[str, Any] | None:
 	return None
 
 
-# function to create a new item in a specific entity
+@locked
 def create_item(entity: Entity, item: dict[str, Any]) -> dict[str, Any]:
 	check_entity(entity)
 
@@ -96,7 +110,8 @@ def create_item(entity: Entity, item: dict[str, Any]) -> dict[str, Any]:
 	elif entity == "wishlist":
 		validate_series_reference(data, new_item)
 		ensure_volume_available(data, "wishlist", new_item)
-	new_item["id"] = generate_id(data[entity])
+	new_item["id"] = data["next_ids"][entity]
+	data["next_ids"][entity] += 1
 
 	data[entity].append(new_item)
 	save_data(data)
@@ -104,7 +119,7 @@ def create_item(entity: Entity, item: dict[str, Any]) -> dict[str, Any]:
 	return new_item
 
 
-# function to update an existing item in a specific entity
+@locked
 def update_item(entity: Entity, item_id: int, updates: dict[str, Any]) -> dict[str, Any] | None:
 	check_entity(entity)
 	if "id" in updates:
@@ -131,7 +146,7 @@ def update_item(entity: Entity, item_id: int, updates: dict[str, Any]) -> dict[s
 	return None
 
 
-# function to delete an item by its ID in a specific entity
+@locked
 def delete_item(entity: Entity, item_id: int) -> dict[str, Any] | None:
 	check_entity(entity)
 
@@ -153,7 +168,7 @@ def series_exists(series_id: int) -> bool:
 	return get_by_id("series", series_id) is not None
 
 
-# function to delete a series by its ID, ensuring no linked comics or wishlist items exist
+@locked
 def delete_series(series_id: int) -> dict[str, Any] | None:
 	data = load_data()
 
@@ -173,7 +188,6 @@ def delete_series(series_id: int) -> dict[str, Any] | None:
 	return series
 
 
-# Check whether the referenced series exists
 def validate_series_reference(data: ArchiveData, item: dict[str, Any]) -> None:
 	series_id = item.get("series_id")
 
@@ -184,7 +198,6 @@ def validate_series_reference(data: ArchiveData, item: dict[str, Any]) -> None:
 		raise ValueError(f"Series with ID {series_id} does not exist.")
 
 
-# Check that the volume is not already in the collection or in the wishlist
 def ensure_volume_available(data: ArchiveData, entity: VolumeEntity, item: dict[str, Any], exclude_id: int | None = None) -> None:
 	series_id = item.get("series_id")
 	volume_number = item.get("volume_number")
