@@ -71,7 +71,14 @@ def save_data(data: ArchiveData) -> None:
 	tmp.replace(DATA_FILE)
 
 
-# function to check whether the entity name is valid
+@locked
+def replace_archive(data: ArchiveData) -> ArchiveData:
+	archive = Archive.model_validate(data)
+	normalized = cast(ArchiveData, archive.model_dump(mode="json"))
+	save_data(normalized)
+	return normalized
+
+
 def check_entity(entity: Entity) -> None:
 	if entity not in ("series", "comics", "wishlist"):
 		raise ValueError("Error: Invalid Entity!")
@@ -163,7 +170,6 @@ def delete_item(entity: Entity, item_id: int) -> dict[str, Any] | None:
 	return None
 
 
-# function to check if a series exists by its ID
 def series_exists(series_id: int) -> bool:
 	return get_by_id("series", series_id) is not None
 
