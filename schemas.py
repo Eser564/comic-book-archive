@@ -31,6 +31,7 @@ class Comic(BaseModel):
 	author: NonBlankText
 	status: ReadingStatus
 	rating: int | None = Field(default=None, ge=1, le=10)
+	cover_url: ShopURL = None
 
 
 class Wishlist(BaseModel):
@@ -48,6 +49,8 @@ class IdCounters(BaseModel):
 
 
 class Archive(BaseModel):
+	model_config = ConfigDict(extra="forbid")
+
 	series: list[Series] = Field(default_factory=list)
 	comics: list[Comic] = Field(default_factory=list)
 	wishlist: list[Wishlist] = Field(default_factory=list)
@@ -91,6 +94,13 @@ class InputModel(BaseModel):
 	model_config = ConfigDict(extra="forbid")
 
 
+class ArchiveImport(InputModel):
+	series: list[Series]
+	comics: list[Comic]
+	wishlist: list[Wishlist]
+	next_ids: IdCounters | None = None
+
+
 class SeriesCreate(InputModel):
 	title: NonBlankText
 	publisher: NonBlankText
@@ -109,6 +119,7 @@ class ComicCreate(InputModel):
 	author: NonBlankText
 	status: ReadingStatus
 	rating: int | None = Field(default=None, ge=1, le=10)
+	cover_url: ShopURL = None
 
 
 class ComicUpdate(InputModel):
@@ -117,6 +128,7 @@ class ComicUpdate(InputModel):
 	author: NonBlankText = None
 	status: ReadingStatus = None
 	rating: int | None = Field(default=None, ge=1, le=10)
+	cover_url: ShopURL = None
 
 
 class WishlistCreate(InputModel):
