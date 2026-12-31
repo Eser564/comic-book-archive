@@ -1,6 +1,8 @@
 from typing import Any
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import JSONResponse
 from schemas import (
+	ArchiveImport,
 	ComicCreate,
 	SeriesCreate,
 	WishlistCreate,
@@ -13,6 +15,23 @@ import storage
 
 router = APIRouter(prefix="/api", tags=["api"])
 
+
+@router.get("/archive/export")
+def export_archive() -> JSONResponse:
+	return JSONResponse(
+		content=storage.load_data(),
+		headers={"Content-Disposition": "attachment; filename=comics_archive.json"},
+	)
+
+
+@router.post("/archive/import")
+def import_archive(archive: ArchiveImport) -> dict[str, Any]:
+	try:
+		return storage.replace_archive(archive.model_dump(mode="json", exclude_none=True))
+	except ValueError as error:
+		raise HTTPException(status_code=422, detail=str(error)) from error
+
+# Temporary route to check that main.py, routers and storage work together
 @router.get("/series")
 def list_series() -> list[dict[str, Any]]:
 	return storage.get_all("series")
