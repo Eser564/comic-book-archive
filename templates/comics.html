@@ -6,142 +6,265 @@
 
 <h2>My Dashboard</h2>
 
+<section id="statistics" aria-labelledby="statistics-title">
+	<h2 id="statistics-title">Statistics</h2>
+	<div class="stats-grid">
+		<article class="stat-card"><span>Series</span><strong id="stat-series">{{ stats.series_count }}</strong></article>
+		<article class="stat-card"><span>Comics</span><strong id="stat-comics">{{ stats.comics_count }}</strong></article>
+		<article class="stat-card"><span>To-Read</span><strong id="stat-unread">{{ stats.unread_count }}</strong></article>
+		<article class="stat-card"><span>Reading</span><strong id="stat-reading">{{ stats.reading_count }}</strong></article>
+		<article class="stat-card"><span>Completed</span><strong id="stat-read">{{ stats.read_count }}</strong></article>
+		<article class="stat-card"><span>Average rating</span><strong id="stat-rating">{{ stats.average_rating if stats.average_rating is not none else "-" }}</strong></article>
+		<article class="stat-card"><span>Wishlist</span><strong id="stat-wishlist">{{ stats.wishlist_count }}</strong></article>
+		<article class="stat-card"><span>Wishlist target total</span><strong id="stat-wishlist-total">€ {{ '%.2f' | format(stats.wishlist_total) }}</strong></article>
+	</div>
+</section>
+
+<section id="archive-tools" aria-labelledby="archive-tools-title">
+	<h2 id="archive-tools-title">Archive data</h2>
+	<div class="archive-actions">
+		<button type="button" id="export-archive-btn">Export JSON</button>
+		<button type="button" id="import-archive-btn">Import JSON</button>
+		<input type="file" id="import-archive-input" accept=".json,application/json" hidden>
+	</div>
+	<p>Import replaces the current series, comics and wishlist.</p>
+</section>
 
 <section id="series">
 
-    <h2>Series</h2>
+	<h2>Series</h2>
 
-    <button type="button" id="add-series-btn">
-        Add Series
-    </button>
+	<button type="button" id="add-series-btn">
+		Add Series
+	</button>
+	<div class="table-toolbar">
+		<label for="series-search">Search series</label>
+		<input type="search" id="series-search" placeholder="Title, publisher or genre">
+	</div>
 
-    <form id="series-form">
+	<form id="series-form" hidden>
 
-        <label for="series-title">Series Name:</label>
-        <input type="text" id="series-title" name="title" required>
+		<label for="series-title">Series Name:</label>
+		<input type="text" id="series-title" name="title" required>
 
-        <label for="series-author">Author:</label>
-        <input type="text" id="series-author" name="author">
+		<label for="series-publisher">Publisher:</label>
+		<input type="text" id="series-publisher" name="publisher" required>
 
-        <button type="submit" id="save-series-btn">
-            Save Series
-        </button>
+		<label for="series-genre">Genre:</label>
+		<input type="text" id="series-genre" name="genre" required>
 
-    </form>
+		<button type="submit" id="save-series-btn">
+			Save Series
+		</button>
 
-    <table id="series-table">
+	</form>
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Series Name</th>
-                <th>Author</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+	<table id="series-table">
 
-        <tbody id="series-table-body">
-        </tbody>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Series Name</th>
+				<th>Publisher</th>
+				<th>Genre</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
 
-    </table>
+		<tbody id="series-table-body">
+			{% for item in series %}
+			<tr>
+				<td>{{ item.id }}</td>
+				<td>{{ item.title }}</td>
+				<td>{{ item.publisher }}</td>
+				<td>{{ item.genre }}</td>
+				<td>
+					<button type="button" class="edit" data-section="series" data-action="edit" data-item="{{ item | tojson | forceescape }}">Edit</button>
+					<button type="button" class="delete" data-section="series" data-action="delete" data-item="{{ item | tojson | forceescape }}">Delete</button>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+
+	</table>
 
 </section>
 
 
 <section id="my-comics">
 
-    <h2>My Comics</h2>
+	<h2>My Comics</h2>
 
-    <button type="button" id="add-comic-btn">
-        Add Comic
-    </button>
+	<button type="button" id="add-comic-btn">
+		Add Comic
+	</button>
+	<div class="table-toolbar">
+		<label for="comics-search">Search comics</label>
+		<input type="search" id="comics-search" placeholder="Series, author or volume">
+		<label for="comics-status-filter">Reading status</label>
+		<select id="comics-status-filter">
+			<option value="">All statuses</option>
+			<option value="unread">To-Read</option>
+			<option value="reading">Reading</option>
+			<option value="read">Completed</option>
+		</select>
+	</div>
 
-    <form id="comic-form">
+	<form id="comic-form" hidden>
 
-        <label for="comic-title">Comic Title:</label>
-        <input type="text" id="comic-title" name="title" required>
+		<label for="comic-author">Author:</label>
+		<input type="text" id="comic-author" name="author" required>
 
-        <label for="comic-series">Series:</label>
-        <select id="comic-series" name="series_id">
-            <option value="">Select a series</option>
-        </select>
+		<label for="comic-series">Series:</label>
+		<select id="comic-series" name="series_id" required>
+			<option value="">Select a series</option>
+			{% for series_item in series %}
+			<option value="{{ series_item.id }}">{{ series_item.title }}</option>
+			{% endfor %}
+		</select>
 
-        <label for="comic-volume">Volume Number:</label>
-        <input type="number" id="comic-volume" name="volume" min="1">
+		<label for="comic-volume">Volume Number:</label>
+		<input type="number" id="comic-volume" name="volume_number" min="1" step="1" required>
 
-        <label for="reading-status">Reading Status:</label>
-        <select id="reading-status" name="status">
-            <option value="to-read">To Read</option>
-            <option value="reading">Reading</option>
-            <option value="completed">Completed</option>
-        </select>
+		<label for="reading-status">Reading Status:</label>
+		<select id="reading-status" name="status">
+			<option value="unread">To-Read</option>
+			<option value="reading">Reading</option>
+			<option value="read">Completed</option>
+		</select>
 
-        <label for="comic-rating">Rating:</label>
-        <input type="number" id="comic-rating" name="rating" min="1" max="5">
+		<label for="comic-rating">Rating:</label>
+		<input type="number" id="comic-rating" name="rating" min="1" max="10" step="1">
 
-        <button type="submit" id="save-comic-btn">
-            Save Comic
-        </button>
+		<label for="comic-cover-url">Cover image URL:</label>
+		<input type="url" id="comic-cover-url" name="cover_url">
 
-    </form>
+		<button type="submit" id="save-comic-btn">
+			Save Comic
+		</button>
 
-    <table id="comics-table">
+	</form>
 
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Series</th>
-                <th>Volume</th>
-                <th>Status</th>
-                <th>Rating</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+	<table id="comics-table">
 
-        <tbody id="comics-table-body">
-        </tbody>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Cover</th>
+				<th>Series</th>
+				<th>Author</th>
+				<th>Volume</th>
+				<th>Status</th>
+				<th>Rating</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
 
-    </table>
+		<tbody id="comics-table-body">
+			{% for item in comics %}
+			<tr>
+				<td>{{ item.id }}</td>
+				<td>
+					{% if item.cover_url %}
+					<img class="cover-thumb" src="{{ item.cover_url }}" alt="Cover for {{ series_by_id[item.series_id].title }} volume {{ item.volume_number }}" loading="lazy" referrerpolicy="no-referrer">
+					{% else %}
+					-
+					{% endif %}
+				</td>
+				<td>{{ series_by_id[item.series_id].title }}</td>
+				<td>{{ item.author }}</td>
+				<td>{{ item.volume_number }}</td>
+				<td>{{ status_labels[item.status] }}</td>
+				<td>{{ item.rating if item.rating is not none else "-" }}</td>
+				<td>
+					<button type="button" class="edit" data-section="comics" data-action="edit" data-item="{{ item | tojson | forceescape }}">Edit</button>
+					<button type="button" class="delete" data-section="comics" data-action="delete" data-item="{{ item | tojson | forceescape }}">Delete</button>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+
+	</table>
 
 </section>
 
 
 <section id="wishlist">
 
-    <h2>Wishlist</h2>
+	<h2>Wishlist</h2>
 
-    <button type="button" id="add-wishlist-btn">
-        Add to Wishlist
-    </button>
+	<button type="button" id="add-wishlist-btn">
+		Add to Wishlist
+	</button>
+	<div class="table-toolbar">
+		<label for="wishlist-search">Search wishlist</label>
+		<input type="search" id="wishlist-search" placeholder="Series, volume or shop URL">
+	</div>
 
-    <form id="wishlist-form">
+	<form id="wishlist-form" hidden>
 
-        <label for="wishlist-title">Comic Title:</label>
-        <input type="text" id="wishlist-title" name="title" required>
+		<label for="wishlist-series">Series:</label>
+		<select id="wishlist-series" name="series_id" required>
+			<option value="">Select a series</option>
+			{% for series_item in series %}
+			<option value="{{ series_item.id }}">{{ series_item.title }}</option>
+			{% endfor %}
+		</select>
 
-        <label for="wishlist-series">Series:</label>
-        <input type="text" id="wishlist-series" name="series">
+		<label for="wishlist-volume">Volume Number:</label>
+		<input type="number" id="wishlist-volume" name="volume_number" min="1" required>
+		<label for="wishlist-price">Target Price:</label>
+		<input type="number" id="wishlist-price" name="target_price" min="0.01" step="0.01" required>
 
-        <button type="submit" id="save-wishlist-btn">
-            Save to Wishlist
-        </button>
+		<label for="wishlist-url">Shop URL:</label>
+		<input type="url" id="wishlist-url" name="shop_url">
 
-    </form>
+		<button type="submit" id="save-wishlist-btn">
+			Save to Wishlist
+		</button>
+	</form>
 
-    <table id="wishlist-table">
+	<table id="wishlist-table">
 
-        <thead>
-            <tr>
-                <th>Comic Title</th>
-                <th>Series</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Series</th>
+				<th>Volume</th>
+				<th>Target Price</th>
+				<th>Shop URL</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
 
-        <tbody id="wishlist-table-body">
-        </tbody>
+		<tbody id="wishlist-table-body">
+			{% for item in wishlist %}
+			<tr>
+				<td>{{ item.id }}</td>
+				<td>{{ series_by_id[item.series_id].title }}</td>
+				<td>{{ item.volume_number }}</td>
+				<td>{{ '€ %.2f' | format(item.target_price) }}</td>
+				<td>
+					{% if item.shop_url %}
+						{% set normalized_url = item.shop_url | lower %}
+						{% if normalized_url.startswith('http://') or normalized_url.startswith('https://') %}
+						<a href="{{ item.shop_url }}" target="_blank" rel="noopener">Open</a>
+						{% else %}
+						{{ item.shop_url }}
+						{% endif %}
+					{% else %}
+					-
+					{% endif %}
+				</td>
+				<td>
+					<button type="button" class="edit" data-section="wishlist" data-action="edit" data-item="{{ item | tojson | forceescape }}">Edit</button>
+					<button type="button" class="delete" data-section="wishlist" data-action="delete" data-item="{{ item | tojson | forceescape }}">Delete</button>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
 
-    </table>
+	</table>
 
 </section>
 
