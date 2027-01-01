@@ -1,327 +1,521 @@
+/* Selettore della radice del documento, utilizzato per definire le variabili CSS globali. */
 :root {
+    /* Colore di sfondo principale della pagina. */
     --bg: #f3f5fa;
+    /* Colore di sfondo delle schede e delle sezioni. */
     --card: #ffffff;
+    /* Colore principale del testo. */
     --text: #202638;
+    /* Colore utilizzato per i testi secondari. */
     --text-muted: #687087;
+    /* Colore delle linee e dei bordi. */
     --line: #e2e6ef;
 
+    /* Colore principale degli elementi interattivi, come i pulsanti. */
     --accent: #4968df;
+    /* Colore utilizzato quando si passa il mouse sugli elementi principali. */
     --accent-hover: #3453c5;
+    /* Variante chiara del colore principale, utilizzata per gli sfondi. */
     --accent-light: #edf1ff;
 
+    /* Colore utilizzato per indicare azioni pericolose, come l'eliminazione. */
     --danger: #dc4c4c;
+    /* Variante più scura del colore di pericolo durante il passaggio del mouse. */
     --danger-hover: #bd3535;
 
+    /* Ombra standard utilizzata per dare profondità agli elementi. */
     --shadow: 0 4px 18px rgba(31, 45, 80, 0.07);
+    /* Raggio di arrotondamento standard degli angoli. */
     --radius: 14px;
 }
 
+/* Selettore universale, applica le proprietà a tutti gli elementi della pagina. */
 * {
+    /* Include padding e bordi nel calcolo delle dimensioni complessive degli elementi. */
     box-sizing: border-box;
 }
 
+/* Selettore del corpo della pagina HTML. */
 body {
+    /* Imposta la larghezza massima del contenuto a 1050 pixel. */
     max-width: 1050px;
+    /* Garantisce un'altezza minima pari all'intera altezza della finestra. */
     min-height: 100vh;
+    /* Centra orizzontalmente il contenuto e rimuove il margine verticale. */
     margin: 0 auto;
+    /* Aggiunge spazio interno di 2 rem verticalmente e 1.25 rem orizzontalmente. */
     padding: 2rem 1.25rem;
 
+    /* Definisce una famiglia di caratteri di sistema, utilizzando alternative se necessario. */
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* Imposta la dimensione standard del testo a 15 pixel. */
     font-size: 15px;
+    /* Imposta l'altezza delle righe a 1.6 volte la dimensione del carattere. */
     line-height: 1.6;
 
+    /* Applica al testo il colore principale definito tra le variabili. */
     color: var(--text);
+    /* Crea uno sfondo con una sfumatura diagonale tra due tonalità chiare. */
     background: linear-gradient(135deg, #f3f5fa, #eaf0fb);
 }
 
 
 
+/* Selettore di tutte le sezioni della pagina. */
 section {
+    /* Aggiunge uno spazio esterno inferiore di 1.75 rem. */
     margin-bottom: 1.75rem;
+    /* Aggiunge uno spazio interno di 1.5 rem su tutti i lati. */
     padding: 1.5rem;
 
+    /* Imposta il colore di sfondo utilizzando la variabile dedicata alle schede. */
     background: var(--card);
+    /* Applica un bordo di 1 pixel utilizzando il colore delle linee. */
     border: 1px solid var(--line);
+    /* Arrotonda gli angoli utilizzando il raggio definito globalmente. */
     border-radius: var(--radius);
 
+    /* Applica l'ombra standard per creare un effetto di profondità. */
     box-shadow: var(--shadow);
+    /* Aggiunge uno scorrimento orizzontale quando il contenuto supera la larghezza disponibile. */
     overflow-x: auto;
 
+    /* Anima le modifiche all'ombra e alla posizione con una durata di 0.2 secondi. */
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+/* Selettore delle sezioni quando il puntatore del mouse si trova sopra di esse. */
 section:hover {
+    /* Rende l'ombra leggermente più evidente durante il passaggio del mouse. */
     box-shadow: 0 7px 24px rgba(31, 45, 80, 0.10);
 }
 
+/* Selettore dei titoli h2 contenuti all'interno delle sezioni. */
 section h2 {
+    /* Rimuove il margine superiore predefinito del titolo. */
     margin-top: 0;
+    /* Imposta uno spazio inferiore di 1 rem rispetto agli elementi successivi. */
     margin-bottom: 1rem;
 
+    /* Imposta la dimensione del carattere a 1.25 rem. */
     font-size: 1.25rem;
+    /* Imposta il peso del carattere a 700, rendendo il testo in grassetto. */
     font-weight: 700;
+    /* Applica il colore principale del testo. */
     color: var(--text);
 }
 
+/* Selettore del contenitore che organizza le schede delle statistiche. */
 .stats-grid {
+    /* Utilizza CSS Grid per organizzare gli elementi in una griglia. */
     display: grid;
+    /* Crea colonne automatiche con una larghezza minima di 145 pixel e massima pari allo spazio disponibile. */
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    /* Imposta una distanza di 0.8 rem tra le righe e le colonne. */
     gap: 0.8rem;
 }
 
+/* Selettore delle singole schede che mostrano le statistiche. */
 .stat-card {
+    /* Utilizza Flexbox per organizzare verticalmente gli elementi interni. */
     display: flex;
+    /* Dispone gli elementi uno sotto l'altro. */
     flex-direction: column;
+    /* Imposta una distanza di 0.3 rem tra gli elementi interni. */
     gap: 0.3rem;
+    /* Aggiunge uno spazio interno di 1 rem. */
     padding: 1rem;
+    /* Applica uno sfondo con la variante chiara del colore principale. */
     background: var(--accent-light);
+    /* Aggiunge un bordo sottile utilizzando il colore delle linee. */
     border: 1px solid var(--line);
+    /* Arrotonda gli angoli della scheda di 10 pixel. */
     border-radius: 10px;
 }
 
+/* Selettore degli elementi span presenti nelle schede delle statistiche. */
 .stat-card span {
+    /* Applica il colore dedicato ai testi secondari. */
     color: var(--text-muted);
+    /* Imposta una dimensione del carattere leggermente più piccola. */
     font-size: 0.85rem;
 }
 
+/* Selettore degli elementi strong presenti nelle schede delle statistiche. */
 .stat-card strong {
+    /* Applica il colore principale del testo. */
     color: var(--text);
+    /* Imposta una dimensione del carattere più grande per evidenziare i valori. */
     font-size: 1.35rem;
+    /* Riduce l'altezza della riga per rendere più compatto il valore visualizzato. */
     line-height: 1.2;
 }
 
+/* Selettore dei contenitori delle azioni dell'archivio e della barra degli strumenti delle tabelle. */
 .archive-actions,
 .table-toolbar {
+    /* Utilizza Flexbox per disporre gli elementi in modo flessibile. */
     display: flex;
+    /* Allinea verticalmente gli elementi rispetto alla loro parte inferiore. */
     align-items: end;
+    /* Consente agli elementi di andare a capo quando lo spazio orizzontale non è sufficiente. */
     flex-wrap: wrap;
+    /* Imposta una distanza di 0.75 rem tra gli elementi. */
     gap: 0.75rem;
+    /* Aggiunge uno spazio esterno superiore di 1 rem. */
     margin-top: 1rem;
 }
 
+/* Selettore specifico del contenitore delle azioni dell'archivio. */
 .archive-actions {
+    /* Centra verticalmente gli elementi anziché allinearli alla base. */
     align-items: center;
 }
 
+/* Selettore dei campi input e select contenuti nella barra degli strumenti delle tabelle. */
 .table-toolbar input,
 .table-toolbar select {
+    /* Permette ai campi di adattare la propria larghezza in base al contenuto e alle regole del layout. */
     width: auto;
+    /* Imposta una larghezza minima di 180 pixel. */
     min-width: 180px;
 }
 
+/* Selettore delle immagini utilizzate come miniature delle copertine. */
 .cover-thumb {
+    /* Visualizza l'immagine come elemento a blocco. */
     display: block;
+    /* Imposta la larghezza della miniatura a 52 pixel. */
     width: 52px;
+    /* Imposta l'altezza della miniatura a 72 pixel. */
     height: 72px;
+    /* Adatta l'immagine alle dimensioni assegnate ritagliandola quando necessario, senza deformarla. */
     object-fit: cover;
+    /* Applica un bordo sottile utilizzando il colore delle linee. */
     border: 1px solid var(--line);
+    /* Arrotonda leggermente gli angoli dell'immagine. */
     border-radius: 4px;
+    /* Imposta uno sfondo chiaro visibile, ad esempio, quando l'immagine non è disponibile. */
     background: var(--accent-light);
 }
 
 
+/* Selettore di tutti i moduli presenti nella pagina. */
 form {
+    /* Utilizza CSS Grid per organizzare le etichette e i campi del modulo in colonne. */
     display: grid;
+    /* Definisce due colonne: la prima si adatta al contenuto con minimo 120 pixel, la seconda può arrivare a 360 pixel. */
     grid-template-columns: minmax(120px, max-content) minmax(0, 360px);
+    /* Allinea verticalmente gli elementi al centro delle rispettive celle. */
     align-items: center;
+    /* Imposta una distanza verticale di 0.8 rem e orizzontale di 1.1 rem tra gli elementi. */
     gap: 0.8rem 1.1rem;
 
+    /* Aggiunge un margine verticale di 1.25 rem e nessun margine orizzontale. */
     margin: 1.25rem 0;
 }
 
+/* Selettore dei moduli che possiedono l'attributo hidden. */
 form[hidden] {
+    /* Impedisce la visualizzazione del modulo, anche se normalmente è impostato come griglia. */
     display: none;
 }
 
+/* Selettore dei pulsanti di invio contenuti nei moduli. */
 form button[type="submit"] {
+    /* Posiziona il pulsante nella seconda colonna della griglia. */
     grid-column: 2;
+    /* Allinea il pulsante all'inizio della propria cella, senza estenderlo in larghezza. */
     justify-self: start;
 }
 
 
 
+/* Selettore delle etichette associate ai campi dei moduli. */
 label {
+    /* Imposta una dimensione del carattere leggermente inferiore a quella standard. */
     font-size: 0.9rem;
+    /* Imposta un peso del carattere pari a 650, rendendo l'etichetta più evidente. */
     font-weight: 650;
+    /* Applica una tonalità scura leggermente diversa dal colore principale del testo. */
     color: #414b63;
 }
 
+/* Selettore di tutti i campi input e select. */
 input,
 select {
+    /* Imposta la larghezza al 100% dello spazio disponibile. */
     width: 100%;
+    /* Aggiunge uno spazio interno verticale di 0.7 rem e orizzontale di 0.85 rem. */
     padding: 0.7rem 0.85rem;
 
+    /* Eredita le impostazioni del carattere dall'elemento contenitore. */
     font: inherit;
+    /* Imposta la dimensione del testo a 0.95 rem. */
     font-size: 0.95rem;
+    /* Applica il colore principale del testo. */
     color: var(--text);
 
+    /* Imposta uno sfondo quasi bianco. */
     background: #fbfcff;
+    /* Aggiunge un bordo sottile utilizzando il colore delle linee. */
     border: 1px solid var(--line);
+    /* Arrotonda gli angoli dei campi di 8 pixel. */
     border-radius: 8px;
 
+    /* Rimuove il contorno predefinito del browser. */
     outline: none;
+    /* Anima le modifiche al bordo, all'ombra e allo sfondo. */
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
+/* Selettore dei campi input e select quando il puntatore si trova sopra di essi. */
 input:hover,
 select:hover {
+    /* Cambia il colore del bordo per evidenziare il campo. */
     border-color: #b8c5ed;
 }
 
+/* Selettore dei campi input e select quando ricevono il focus, ad esempio tramite clic o tastiera. */
 input:focus,
 select:focus {
+    /* Imposta lo sfondo del campo sul bianco. */
     background: #ffffff;
+    /* Evidenzia il bordo utilizzando il colore principale. */
     border-color: var(--accent);
+    /* Aggiunge un alone esterno semitrasparente per rendere evidente il campo selezionato. */
     box-shadow: 0 0 0 3px rgba(73, 104, 223, 0.13);
 }
 
 
+/* Selettore di tutti i pulsanti presenti nella pagina. */
 button {
+    /* Imposta lo spazio interno verticale a 0.65 rem e orizzontale a 1.1 rem. */
     padding: 0.65rem 1.1rem;
 
+    /* Eredita le impostazioni del carattere dall'elemento contenitore. */
     font: inherit;
+    /* Imposta la dimensione del testo a 0.9 rem. */
     font-size: 0.9rem;
+    /* Imposta il peso del carattere a 600 per rendere il testo più evidente. */
     font-weight: 600;
 
+    /* Imposta il colore del testo sul bianco. */
     color: #ffffff;
+    /* Applica il colore principale ai pulsanti. */
     background: var(--accent);
 
+    /* Rimuove il bordo predefinito. */
     border: none;
+    /* Arrotonda gli angoli del pulsante di 8 pixel. */
     border-radius: 8px;
+    /* Modifica il cursore in una mano per indicare che il pulsante è interattivo. */
     cursor: pointer;
 
+    /* Anima il colore di sfondo, la trasformazione e l'ombra durante le interazioni. */
     transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
+/* Selettore dei pulsanti quando il puntatore del mouse si trova sopra di essi. */
 button:hover {
+    /* Cambia il colore di sfondo utilizzando la variante hover del colore principale. */
     background: var(--accent-hover);
+    /* Aggiunge un'ombra per evidenziare il pulsante. */
     box-shadow: 0 3px 9px rgba(52, 83, 197, 0.2);
 }
 
+/* Selettore dei pulsanti durante la pressione del mouse. */
 button:active {
+    /* Riduce leggermente le dimensioni del pulsante, creando un effetto di pressione. */
     transform: scale(0.97);
 }
 
+/* Selettore dei pulsanti quando ricevono il focus visibile, ad esempio tramite navigazione da tastiera. */
 button:focus-visible {
+    /* Aggiunge un contorno esterno semitrasparente per evidenziare il pulsante selezionato. */
     outline: 3px solid rgba(73, 104, 223, 0.3);
+    /* Allontana il contorno di 3 pixel dal bordo del pulsante. */
     outline-offset: 3px;
 }
 
 
+/* Selettore dei pulsanti che possiedono la classe delete, utilizzati per le operazioni di eliminazione. */
 button.delete {
+    /* Aggiunge uno spazio esterno a sinistra di 0.4 rem. */
     margin-left: 0.4rem;
+    /* Imposta uno spazio interno leggermente più piccolo rispetto ai pulsanti standard. */
     padding: 0.5rem 0.8rem;
 
+    /* Applica il colore dedicato alle azioni pericolose. */
     background: var(--danger);
 }
 
+/* Selettore dei pulsanti di eliminazione quando il puntatore si trova sopra di essi. */
 button.delete:hover {
+    /* Applica una tonalità più scura del colore di pericolo. */
     background: var(--danger-hover);
+    /* Aggiunge un'ombra rossastra per evidenziare l'azione. */
     box-shadow: 0 3px 9px rgba(220, 76, 76, 0.2);
 }
 
 
+/* Selettore di tutte le tabelle presenti nella pagina. */
 table {
+    /* Imposta la larghezza della tabella al 100% del contenitore. */
     width: 100%;
+    /* Aggiunge uno spazio esterno superiore di 1.25 rem. */
     margin-top: 1.25rem;
 
+    /* Imposta la gestione dei bordi in modo che le celle mantengano bordi separati. */
     border-collapse: separate;
+    /* Rimuove qualsiasi distanza tra i bordi delle celle. */
     border-spacing: 0;
 
+    /* Imposta la dimensione del testo della tabella a 0.94 rem. */
     font-size: 0.94rem;
 }
 
+/* Selettore delle celle di intestazione e delle celle contenenti i dati. */
 th,
 td {
+    /* Aggiunge uno spazio interno verticale di 0.85 rem e orizzontale di 0.9 rem. */
     padding: 0.85rem 0.9rem;
+    /* Allinea il contenuto delle celle a sinistra. */
     text-align: left;
+    /* Aggiunge un bordo inferiore per separare visivamente le righe. */
     border-bottom: 1px solid var(--line);
 }
 
+/* Selettore delle celle di intestazione della tabella. */
 th {
+    /* Imposta una dimensione del testo leggermente inferiore a quella standard. */
     font-size: 0.85rem;
+    /* Rende il testo dell'intestazione più evidente. */
     font-weight: 700;
+    /* Applica un colore specifico alle intestazioni. */
     color: #4a5672;
 
+    /* Imposta uno sfondo chiaro per distinguere le intestazioni dalle celle dei dati. */
     background: #f4f6fc;
 }
 
+/* Selettore della prima cella di intestazione di ogni riga. */
 th:first-child {
+    /* Arrotonda l'angolo superiore sinistro della prima intestazione. */
     border-top-left-radius: 8px;
 }
 
+/* Selettore dell'ultima cella di intestazione di ogni riga. */
 th:last-child {
+    /* Arrotonda l'angolo superiore destro dell'ultima intestazione. */
     border-top-right-radius: 8px;
 }
 
+/* Selettore delle righe contenute nel corpo della tabella. */
 tbody tr {
+    /* Anima il cambiamento del colore di sfondo in 0.15 secondi. */
     transition: background 0.15s ease;
 }
 
+/* Selettore delle righe della tabella quando il puntatore del mouse si trova sopra di esse. */
 tbody tr:hover {
+    /* Applica uno sfondo leggermente colorato per evidenziare la riga selezionata dal puntatore. */
     background: #f7f9ff;
 }
 
+/* Selettore dell'ultima riga del corpo della tabella e delle sue celle. */
 tbody tr:last-child td {
+    /* Rimuove il bordo inferiore dell'ultima riga. */
     border-bottom: none;
 }
 
+/* Selettore dell'ultima cella di ogni riga. */
 td:last-child {
+    /* Impedisce che il contenuto della cella venga disposto su più righe. */
     white-space: nowrap;
 }
 
 
 
+/* Selettore di tutti i collegamenti ipertestuali. */
 a {
+    /* Applica il colore principale ai collegamenti. */
     color: var(--accent);
+    /* Imposta un peso del carattere leggermente più marcato. */
     font-weight: 550;
+    /* Rimuove la sottolineatura predefinita dei collegamenti. */
     text-decoration: none;
 
+    /* Anima il cambiamento del colore quando il collegamento viene utilizzato. */
     transition: color 0.2s ease;
 }
 
+/* Selettore dei collegamenti quando il puntatore del mouse si trova sopra di essi. */
 a:hover {
+    /* Applica una tonalità più scura del colore principale. */
     color: var(--accent-hover);
+    /* Aggiunge la sottolineatura per evidenziare il collegamento. */
     text-decoration: underline;
 }
 
 
+/* Media query che applica le regole al dispositivo quando la larghezza della finestra è al massimo di 650 pixel. */
 @media (max-width: 650px) {
+    /* Selettore del corpo della pagina nella visualizzazione mobile. */
     body {
+        /* Riduce lo spazio interno verticale a 1 rem e quello orizzontale a 0.75 rem. */
         padding: 1rem 0.75rem;
     }
 
+    /* Selettore delle sezioni nella visualizzazione mobile. */
     section {
+        /* Riduce lo spazio interno delle sezioni a 1 rem. */
         padding: 1rem;
     }
 
+    /* Selettore dei moduli nella visualizzazione mobile. */
     form {
+        /* Dispone tutti gli elementi del modulo in un'unica colonna. */
         grid-template-columns: 1fr;
+        /* Riduce la distanza tra gli elementi del modulo. */
         gap: 0.45rem;
     }
 
+    /* Selettore della barra degli strumenti delle tabelle nella visualizzazione mobile. */
     .table-toolbar {
+        /* Allunga gli elementi per occupare la larghezza disponibile. */
         align-items: stretch;
+        /* Dispone gli elementi verticalmente anziché orizzontalmente. */
         flex-direction: column;
+        /* Riduce la distanza tra gli elementi. */
         gap: 0.4rem;
     }
 
+    /* Selettore dei campi input e select della barra degli strumenti nella visualizzazione mobile. */
     .table-toolbar input,
     .table-toolbar select {
+        /* Imposta la larghezza dei campi al 100% del contenitore. */
         width: 100%;
     }
 
+    /* Selettore dei pulsanti di invio dei moduli nella visualizzazione mobile. */
     form button[type="submit"] {
+        /* Posiziona il pulsante nella prima e unica colonna della griglia. */
         grid-column: 1;
+        /* Aggiunge uno spazio esterno superiore di 0.5 rem. */
         margin-top: 0.5rem;
     }
 
+    /* Selettore delle celle di intestazione e delle celle dei dati nella visualizzazione mobile. */
     th,
     td {
+        /* Riduce lo spazio interno delle celle a 0.7 rem su tutti i lati. */
         padding: 0.7rem;
     }
 
+    /* Selettore delle tabelle nella visualizzazione mobile. */
     table {
+        /* Riduce la dimensione del testo per adattare meglio le tabelle agli schermi piccoli. */
         font-size: 0.85rem;
     }
 }
