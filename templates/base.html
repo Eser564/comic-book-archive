@@ -2,46 +2,46 @@
 <html lang="it">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8"> <!-- Definisce la codifica dei caratteri utilizzata nella pagina. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Imposta la visualizzazione responsive, adattando la pagina alle dimensioni dello schermo. -->
 
-    <title>{% block title %}Comic Book Archive{% endblock %}</title>
+    <title>{% block title %}Comic Book Archive{% endblock %}</title> <!-- Definisce il titolo della pagina e crea un blocco Jinja2 che può essere sovrascritto dai template che ereditano questa struttura. -->
 
-    
-    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}"> <!-- Collega il foglio di stile CSS presente nella directory static. -->
 </head>
 
 <body>
 
-    
-    <header id="main-header">
 
-        <h1>Comic Book Archive</h1>
+    <header id="main-header"> <!-- Definisce l'intestazione principale dell'applicazione. -->
 
-        
-        <nav id="main-navigation">
-            <ul>
+        <h1>Comic Book Archive</h1> <!-- Visualizza il nome dell'applicazione. -->
+
+
+        <nav id="main-navigation"> <!-- Definisce il menu di navigazione principale. -->
+            <ul> <!-- Crea una lista non ordinata contenente i collegamenti di navigazione. -->
                 <li>
-                    <a href="{{ url_for('comics_page') }}">Dashboard</a>
+                    <a href="{{ url_for('comics_page') }}">Dashboard</a> <!-- Collega alla pagina principale della dashboard utilizzando il nome della route definita in FastAPI. -->
                 </li>
-                <li><a href="#series">Series</a></li>
-                <li><a href="#my-comics">My Comics</a></li>
-                <li><a href="#wishlist">Wishlist</a></li>
+                <li><a href="#series">Series</a></li> <!-- Permette di raggiungere la sezione dedicata alle serie. -->
+                <li><a href="#my-comics">My Comics</a></li> <!-- Permette di raggiungere la sezione dedicata ai fumetti. -->
+                <li><a href="#wishlist">Wishlist</a></li> <!-- Permette di raggiungere la sezione dedicata alla lista dei desideri. -->
             </ul>
         </nav>
 
     </header>
 
-    
-    <main id="dashboard-container">
 
-        {% block content %}
+    <main id="dashboard-container"> <!-- Definisce il contenuto principale della pagina. -->
+
+        {% block content %} <!-- Definisce il blocco Jinja2 che conterrà il contenuto specifico delle pagine che ereditano questo template. -->
         {% endblock %}
 
     </main>
 
-    
-    <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+
+    <script src="{{ url_for('static', path='/app.js') }}" defer></script> <!-- Collega il file JavaScript dell'applicazione e utilizza defer per eseguirlo dopo il completamento del parsing HTML. -->
 
 </body>
 </html>
