@@ -1,6 +1,13 @@
+# Importa Any per indicare valori di tipo generico nelle annotazioni dei dizionari e delle liste restituiti dalle funzioni.
 from typing import Any
+
+# Importa APIRouter per organizzare le rotte API e HTTPException per generare risposte HTTP con codici di errore specifici.
 from fastapi import APIRouter, HTTPException
+
+# Importa JSONResponse per restituire risposte in formato JSON personalizzando anche gli header HTTP.
 from fastapi.responses import JSONResponse
+
+# Importa i modelli Pydantic utilizzati per validare i dati ricevuti durante la creazione, la modifica e l'importazione di serie, fumetti ed elementi della wishlist.
 from schemas import (
 	ArchiveImport,
 	ComicCreate,
@@ -11,6 +18,7 @@ from schemas import (
 	WishlistUpdate,
 )
 
+# Importa il modulo storage, che contiene le funzioni responsabili della lettura, della scrittura e della gestione dei dati dell'archivio.
 import storage
 
 # Crea il router dedicato alle API dell'applicazione.
