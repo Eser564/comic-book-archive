@@ -1,8 +1,16 @@
+# Importa APIRouter per definire le rotte del modulo e Request per accedere alle informazioni della richiesta HTTP ricevuta.
 from fastapi import APIRouter, Request
+
+# Importa Path per gestire i percorsi delle cartelle e dei file del progetto.
 from pathlib import Path
+
+# Importa HTMLResponse per indicare che le rotte restituiscono pagine HTML e RedirectResponse per reindirizzare il client verso un altro indirizzo.
 from fastapi.responses import HTMLResponse, RedirectResponse
+
+# Importa Jinja2Templates per configurare e utilizzare i template HTML attraverso il motore di rendering Jinja2.
 from fastapi.templating import Jinja2Templates
 
+# Importa load_data per recuperare i dati dell'archivio dal sistema di storage.
 from storage import load_data
 
 # Calcola il percorso assoluto della directory principale del progetto partendo dalla posizione di questo file.
